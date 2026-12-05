@@ -465,10 +465,16 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   const cfg = loadConfig();
-  console.log(`[memobird-editor] http://${HOST}:${PORT}  (ak ${cfg.ak ? '已配置' : '未配置'})`);
+  console.log(`[memobird-editor] 监听 http://${HOST}:${PORT}  (ak ${cfg.ak ? '已配置' : '未配置'})`);
+  console.log(`[memobird-editor] 配置文件: ${CONFIG_FILE}`);
   console.log(`[memobird-editor] GBK 编码: ${iconv ? '可用' : '不可用（文本模式将不可用）'}`);
 });
 
-process.on('SIGINT', () => {
-  server.close(() => process.exit(0));
-});
+// SIGTERM 是 docker stop / systemd stop 发的信号，收到后优雅关闭
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    console.log(`[memobird-editor] 收到 ${signal}，正在关闭…`);
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 3000).unref();
+  });
+}
