@@ -1,0 +1,13 @@
+services:
+  guguji-editor:
+    build: .
+    image: guguji-editor-pro:1.0.0
+    container_name: guguji-editor
+    restart: unless-stopped
+    ports:
+      # 只给本机反代用就改成 "127.0.0.1:8787:8787"
+      - "8787:8787"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Asia/Shanghai

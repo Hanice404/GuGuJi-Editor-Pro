@@ -1,0 +1,15 @@
+# 依赖
+node_modules/
+
+# 含 ak 的本地配置，绝对不要提交
+config.json
+
+# 运行时产物
+debug/
+*.log
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

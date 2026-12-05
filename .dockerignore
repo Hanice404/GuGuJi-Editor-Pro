@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+config.json
+debug
+docs
+.git
+.gitignore
+README.md

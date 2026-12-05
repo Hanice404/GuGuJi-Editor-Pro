@@ -1,0 +1,27 @@
+{
+  "name": "guguji-editor-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "咕咕机 · 网页编辑器 —— 浏览器里所见即所得排版，一键打印到 MEMOBIRD 热敏打印机",
+  "keywords": [
+    "memobird",
+    "咕咕机",
+    "thermal-printer",
+    "web-editor",
+    "1bit",
+    "bmp",
+    "receipt"
+  ],
+  "author": "Hanice404",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.6.3"
+  }
+}

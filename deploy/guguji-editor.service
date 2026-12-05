@@ -1,0 +1,28 @@
+[Unit]
+Description=GuGuJi Editor Pro (咕咕机 · 网页编辑器)
+Documentation=https://github.com/Hanice404/GuGuJi-Editor-Pro
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=guguji
+Group=guguji
+WorkingDirectory=/opt/guguji-editor
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=MEMOBIRD_CONFIG=/opt/guguji-editor/config.json
+ExecStart=/usr/bin/node /opt/guguji-editor/server.js
+Restart=always
+RestartSec=3
+
+# 收紧权限（配置目录需要可写，见下方 ReadWritePaths）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/guguji-editor
+
+[Install]
+WantedBy=multi-user.target
